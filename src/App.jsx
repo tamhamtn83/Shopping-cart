@@ -4,10 +4,11 @@ import Home from "./pages/Home/Home.jsx";
 
 import { Link, Outlet } from "react-router";
 
-import Navbar from "./component/Navbar.jsx";
+import Navbar from "./Ui/Navbar.jsx";
+import CartUI from "./Ui/CartUI.jsx";
 function App() {
   const [storeData, setStoreData] = useState();
-  const [isOpen, setIsOpen] = useState()
+  const [isOpen, setIsOpen] = useState();
   useEffect(() => {
     async function getData() {
       const data = await GetStoreData();
@@ -15,23 +16,22 @@ function App() {
     }
     getData();
   }, []);
-  console.log(storeData);
+
   return (
     <>
       <div className="content">
-        <div className="flex flex-col items-center md:flex md:flex-row md:justify-between md:gap-4">
-
-          <Link to="/" className="text-3xl justify-center">Shrek's Store</Link>
+        <div className="flex flex-col items-center p-6 md:flex md:flex-row md:justify-between md:gap-4">
+          <Link to="/" className="text-3xl justify-center">
+            Shrek's Store
+          </Link>
           <div className="nav-bar">
-            <Navbar/>
+            <Navbar />
           </div>
-          <div>
-            <Link>
-              <i className="fa-solid fa-cart-shopping"></i>
-             </Link>
+          <div className="cart">
+            <CartUI/>
           </div>
-          </div>
-      
+        </div>
+
         <div className="content">
           <Outlet />
         </div>
