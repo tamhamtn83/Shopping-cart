@@ -39,7 +39,7 @@ function App() {
         </div>
         {(!loading)&&(
           <div className="content">
-          <Outlet context={{storeData,setStoreData}} />
+          <Outlet context={{storeData}} />
         </div>
         )}
         {(loading)&&(

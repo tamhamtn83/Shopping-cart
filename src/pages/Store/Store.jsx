@@ -1,6 +1,34 @@
+import { Link, useSearchParams } from "react-router";
+import CategoryUI from "./CategoryUI.jsx";
 
+function Store() {
+  const [searchParams, setSearchParams] = useSearchParams();
 
-function Store(){
+  return (
+    <>
+      <div className="pt-20">
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-col justify-center items-center">
+            <h1 className="text-4xl">All Our Products</h1>
+          </div>
+          <p
+            className="max-w-3xl leading-relaxed mx-auto px-4 text-center
+             "
+          >
+            Explore our entire collection of products. From everyday essentials
+            to unique finds, discover everything you need in one place.
+          </p>
 
+          <div className="catergory-group flex justify-center w-full gap-3 ">
+            <CategoryUI searchParams={searchParams} />
+          </div>
+        </section>
+
+        <section>
+          <div></div>
+        </section>
+      </div>
+    </>
+  );
 }
-export default Store
+export default Store;
