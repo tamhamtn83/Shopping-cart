@@ -4,37 +4,50 @@ import Home from "./pages/Home/Home.jsx";
 
 import { Link, Outlet } from "react-router";
 
+
 import Navbar from "./Ui/Navbar.jsx";
 import CartUI from "./Ui/CartUI.jsx";
 function App() {
   const [storeData, setStoreData] = useState();
-  const [isOpen, setIsOpen] = useState();
+  const [loading, setLoading] = useState(true);
+
+
   useEffect(() => {
     async function getData() {
       const data = await GetStoreData();
       setStoreData(data);
+      setLoading(false);
     }
     getData();
   }, []);
 
+  
   return (
     <>
-      <div className="content">
-        <div className="flex flex-col items-center p-6 md:flex md:flex-row md:justify-between md:gap-4">
-          <Link to="/" className="text-3xl justify-center">
+      <div className="content px-10 pt-5">
+        {/*HEADER */}
+        <div className="flex flex-col items-center px-10 pt-5 md:flex md:flex-row md:justify-between  md:gap-4">
+          <Link to="/" className="text-3xl justify-center flex-1">
             Shrek's Store
           </Link>
           <div className="nav-bar">
             <Navbar />
           </div>
-          <div className="cart">
+          <div className="cart flex flex-1 justify-end">
             <CartUI/>
           </div>
         </div>
-
-        <div className="content">
-          <Outlet />
+        {(!loading)&&(
+          <div className="content">
+          <Outlet context={{storeData,setStoreData}} />
         </div>
+        )}
+        {(loading)&&(
+          <div className="content">
+          <h1>Loading....</h1>
+        </div>
+        )}
+        
       </div>
     </>
   );

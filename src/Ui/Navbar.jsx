@@ -24,9 +24,9 @@ function Navbar() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="md:hidden  ">
         {!menuToggle && (
-          <button className="cursor-pointer" onClick={toggleMenu}>
+          <button className="cursor-pointer " onClick={toggleMenu}>
             <i className="fa-solid fa-bars"></i>
           </button>
         )}
@@ -38,7 +38,7 @@ function Navbar() {
             
               {currentPage === "home" && (
                 <nav className="flex flex-col md:hidden">
-                  <Link to="/" className="text-black font-bold" onClick={HandlePageChange}> Home</Link>
+                  <Link to="/" className="text-black  font-bold" onClick={HandlePageChange}> Home</Link>
                   <Link to="store" className="text-gray-400" onClick={HandlePageChange}> Store</Link>
                 </nav>
               )}
@@ -54,7 +54,7 @@ function Navbar() {
       </div>
        {currentPage === "home" && (
                 <nav  className="hidden md:flex md:flex-row md:justify-between md:gap-4">
-                  <Link to="/" className="text-black font-bold" onClick={HandlePageChange}> Home</Link>
+                  <Link to="/" className="text-black  font-bold" onClick={HandlePageChange}> Home</Link>
                   <Link to="store" className="text-gray-400" onClick={HandlePageChange}> Store</Link>
                 </nav>
               )}

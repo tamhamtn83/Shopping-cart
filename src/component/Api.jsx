@@ -1,9 +1,16 @@
 import { useState, useEffect } from "react";
 
 async function GetStoreData() {
-    const response = await fetch("https://fakestoreapi.com/products")
-    const data = response.json()
+  try {
+    const response = await fetch("https://fakestoreapi.com/products");
+    if (!response.ok) {
+      throw new Error("Error:  ");
+    }
+    const data = response.json();
     return data;
+  } catch (error) {
+    console.error(error);
+  }
 }
 
-export default GetStoreData
+export default GetStoreData;
