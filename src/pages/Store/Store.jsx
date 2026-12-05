@@ -25,12 +25,11 @@ function Store() {
             <CategoryUI searchParams={searchParams} />
           </div>
         </section>
-        <div className="flex justify-end pt-4 pb-4">
-          <input type="text" className=" border rounded-md  border-solid border-black p-2"/>
-        </div>
+        
         <section>
           <DisplayProduct 
           searchParams={searchParams} 
+          setSearchParams={setSearchParams}
           storeData={storeData}
           />
         </section>
