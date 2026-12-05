@@ -1,9 +1,11 @@
 import { Link, useSearchParams } from "react-router";
 import CategoryUI from "./CategoryUI.jsx";
+import DisplayProduct from "./DisplayProduct.jsx";
+import { useOutletContext } from "react-router";
 
 function Store() {
   const [searchParams, setSearchParams] = useSearchParams();
-
+  const {storeData} = useOutletContext();
   return (
     <>
       <div className="pt-20">
@@ -23,9 +25,14 @@ function Store() {
             <CategoryUI searchParams={searchParams} />
           </div>
         </section>
-
+        <div className="flex justify-end pt-4 pb-4">
+          <input type="text" className=" border rounded-md  border-solid border-black p-2"/>
+        </div>
         <section>
-          <div></div>
+          <DisplayProduct 
+          searchParams={searchParams} 
+          storeData={storeData}
+          />
         </section>
       </div>
     </>

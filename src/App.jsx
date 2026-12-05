@@ -11,7 +11,7 @@ function App() {
   const [storeData, setStoreData] = useState();
   const [loading, setLoading] = useState(true);
 
-
+console.log(storeData)
   useEffect(() => {
     async function getData() {
       const data = await GetStoreData();
