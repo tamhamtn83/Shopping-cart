@@ -38,22 +38,30 @@ function DisplayProduct({ searchParams, setSearchParams, storeData }) {
       </div>
       {checkAvailbility && (
         <div
-          className="grid grid-cols-2 gap-5
-          md:grid-cols-4 md:gap-7"
+          className="mt-8 grid grid-cols-[repeat(auto-fill,200px)] justify-center gap-10 sm:justify-between"
         >
           {filteredProduct.map((item) => (
-            <div key={item.id}>
-              <div className="overflow-hidden">
+            <div className="flex h-full flex-col group" key={item.id}>
+              <div className="flex h-52 items-center justify-center overflow-hidden rounded-lg bg-gray-100 p-4
+            " >
                 <img
+                className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   src={item.image}
-                  className="aspect-4/5 w-full object-cover
-            transition-transform duration-500
-            "
+                  
                 ></img>
               </div>
-              <div className="mt-3 flex justify-between gap-3">
-                <p>{item.title}</p>
-                <span className="text-neutral-500">{item.price}</span>
+              <div className="mt-3 flex flex-col justify-between gap-1">
+                <p className="mt-2 min-h-12 line-clamp-2 font-semibold">{item.title}</p>
+                <p className="flex items-center gap-1">
+                  <i class="fa-solid fa-star" style={{color: "rgb(255, 212, 59)"}}></i>
+                  {item.rating.rate}
+                  (<span className="text-xs">{item.rating.count}</span>)
+                </p>
+                <div className="flex flex-row justify-between">
+                  <p className="font-bold font-serif">{item.price}$</p>
+                  <button className="cursor-pointer w-28 border-solid border-2 border-slate-500 rounded-full py-1 px-2 hover:bg-black hover:text-white hover:border-black transition-all duration-300 ease">Add to cart</button>
+                </div>
+                
               </div>
             </div>
           ))}

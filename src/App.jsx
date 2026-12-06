@@ -10,6 +10,7 @@ import CartUI from "./Ui/CartUI.jsx";
 function App() {
   const [storeData, setStoreData] = useState();
   const [loading, setLoading] = useState(true);
+  const [cartItem, setCartItem] =useState()
 
 console.log(storeData)
   useEffect(() => {
