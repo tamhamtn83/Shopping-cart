@@ -2,8 +2,6 @@ import { Link } from "react-router";
 
 function SelectedProduct({ storeData }) {
   const featuredProduct = storeData.slice(0, 4);
-  console.log(featuredProduct);
-
   return (
     <>
       <section className="mx-auto max-w-7xl px-6 py-16">
