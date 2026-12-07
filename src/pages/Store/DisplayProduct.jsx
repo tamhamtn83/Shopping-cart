@@ -1,4 +1,4 @@
-function DisplayProduct({ searchParams, setSearchParams, storeData }) {
+function DisplayProduct({ searchParams, setSearchParams, storeData,setCartItem }) {
   const currentCategory = searchParams.get("category") || null;
   const searchQuery = searchParams.get("q") || "";
 
@@ -14,6 +14,16 @@ function DisplayProduct({ searchParams, setSearchParams, storeData }) {
       return prev;
     });
   }
+  function handleAddCart(e){
+      const itemId = Number(e.target.id);
+      const item = storeData.filter(item=> item.id === itemId);
+      console.log(item)
+      
+      setCartItem(prev=>[
+        ...prev,
+        item
+      ])
+    }
   const filteredProduct = storeData.filter((item) => {
     const matchCatergory =
       !currentCategory || item.category === currentCategory;
@@ -53,13 +63,16 @@ function DisplayProduct({ searchParams, setSearchParams, storeData }) {
               <div className="mt-3 flex flex-col justify-between gap-1">
                 <p className="mt-2 min-h-12 line-clamp-2 font-semibold">{item.title}</p>
                 <p className="flex items-center gap-1">
-                  <i class="fa-solid fa-star" style={{color: "rgb(255, 212, 59)"}}></i>
+                  <i className="fa-solid fa-star" style={{color: "rgb(255, 212, 59)"}}></i>
                   {item.rating.rate}
                   (<span className="text-xs">{item.rating.count}</span>)
                 </p>
                 <div className="flex flex-row justify-between">
                   <p className="font-bold font-serif">{item.price}$</p>
-                  <button className="cursor-pointer w-28 border-solid border-2 border-slate-500 rounded-full py-1 px-2 hover:bg-black hover:text-white hover:border-black transition-all duration-300 ease">Add to cart</button>
+                  <button 
+                  id={item.id}
+                  onClick={handleAddCart}
+                  className="cursor-pointer w-28 border-solid border-2 border-slate-500 rounded-full py-1 px-2 hover:bg-black hover:text-white hover:border-black transition-all duration-300 ease">Add to cart</button>
                 </div>
                 
               </div>

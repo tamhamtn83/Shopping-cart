@@ -10,8 +10,9 @@ import CartUI from "./Ui/CartUI.jsx";
 function App() {
   const [storeData, setStoreData] = useState();
   const [loading, setLoading] = useState(true);
-  const [cartItem, setCartItem] =useState()
+  const [cartItem, setCartItem] =useState([]);
 
+  console.log(cartItem)
 console.log(storeData)
   useEffect(() => {
     async function getData() {
@@ -40,7 +41,7 @@ console.log(storeData)
         </div>
         {(!loading)&&(
           <div className="content">
-          <Outlet context={{storeData}} />
+          <Outlet context={{storeData,cartItem,setCartItem}} />
         </div>
         )}
         {(loading)&&(

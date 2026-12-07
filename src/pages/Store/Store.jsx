@@ -6,6 +6,7 @@ import { useOutletContext } from "react-router";
 function Store() {
   const [searchParams, setSearchParams] = useSearchParams();
   const {storeData} = useOutletContext();
+  const {cartItem, setCartItem} = useOutletContext();
   return (
     <>
       <div className="pt-20">
@@ -31,6 +32,7 @@ function Store() {
           searchParams={searchParams} 
           setSearchParams={setSearchParams}
           storeData={storeData}
+          setCartItem={setCartItem}
           />
         </section>
       </div>
