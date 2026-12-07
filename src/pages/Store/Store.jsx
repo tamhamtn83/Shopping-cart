@@ -33,8 +33,10 @@ function Store() {
           searchParams={searchParams} 
           setSearchParams={setSearchParams}
           storeData={storeData}
+          cartItem = {cartItem}
           setCartItem={setCartItem}
           setCountCartItems={setCountCartItems}
+
           />
         </section>
       </div>

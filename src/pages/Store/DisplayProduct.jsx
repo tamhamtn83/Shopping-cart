@@ -2,6 +2,7 @@ function DisplayProduct({
   searchParams,
   setSearchParams,
   storeData,
+  cartItem,
   setCartItem,
   setCountCartItems
 }) {
@@ -25,7 +26,16 @@ function DisplayProduct({
     const itemId = Number(e.target.id);
     const item = storeData.find((item) => item.id === itemId);
     console.log(item);
-    setCartItem((prev) => [...prev, item]);
+    const existingItem = cartItem.find(item=>item.id === itemId);
+
+    if(existingItem){
+      setCartItem((prev) => prev.map(prev=> prev.id=== itemId ? {...prev, quantity: prev.quantity +1}: prev)  );
+      
+    }
+    else{
+      setCartItem((prev) => [...prev,{...item, quantity: 1}]);
+    }
+    
     setCountCartItems(prev=>prev+1)
   }
 
