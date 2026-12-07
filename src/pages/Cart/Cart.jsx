@@ -3,8 +3,8 @@ import { useOutletContext } from "react-router";
 
 function Cart() {
   const { cartItem, setCartItem } = useOutletContext();
-  console.log(cartItem)
-  const [itemCount, setItemCount] = useState(1)
+  console.log(cartItem);
+  const [itemCount, setItemCount] = useState(1);
 
   return (
     <>
@@ -19,7 +19,10 @@ function Cart() {
         <div className="mt-10 flex flex-col gap-10 lg:mt-15 lg:flex-row lg:gap-8">
           <div className="flex min-w-0 flex-1 flex-col gap-8">
             {cartItem.map((item) => (
-              <div key={item.id} className="flex flex-col gap-4 sm:h-50 sm:flex-row">
+              <div
+                key={item.id}
+                className="flex flex-col gap-4 sm:h-50 sm:flex-row"
+              >
                 <div className="flex aspect-square w-full items-center justify-center rounded-md bg-gray-100 sm:h-full sm:w-auto">
                   <img
                     src={item.image}
@@ -34,11 +37,19 @@ function Cart() {
 
                   <p>{item.description}</p>
 
-                  <div>
-                    <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">-</button>
-                    <p>{itemCount}</p>
-                    <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300"
-                    >+</button>
+                  <div className="flex flex-row justify-between items-center ">
+                    <div className="flex items-center gap-3 px-2 py-1">
+                      <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
+                        -
+                      </button>
+                      <p>{itemCount}</p>
+                      <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
+                        +
+                      </button>
+                    </div>
+                    <button>
+                      <i className="fa-solid fa-trash-can"></i>
+                    </button>
                   </div>
                 </div>
               </div>

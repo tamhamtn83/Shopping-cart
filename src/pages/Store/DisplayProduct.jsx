@@ -25,6 +25,9 @@ function DisplayProduct({
     console.log(item);
     setCartItem((prev) => [...prev, item]);
   }
+
+
+
   const filteredProduct = storeData.filter((item) => {
     const matchCatergory =
       !currentCategory || item.category === currentCategory;
@@ -72,7 +75,7 @@ function DisplayProduct({
                   {item.rating.rate}(
                   <span className="text-xs">{item.rating.count}</span>)
                 </p>
-                <div className="flex flex-row justify-between">
+                <div className="flex items-center gap-3 px-2 py-1">
                   <p className="font-bold font-serif">{item.price}$</p>
                   <button
                     id={item.id}
