@@ -34,9 +34,10 @@ function DisplayProduct({
     }
     else{
       setCartItem((prev) => [...prev,{...item, quantity: 1}]);
+      setCountCartItems(prev=>prev+1)
     }
     
-    setCountCartItems(prev=>prev+1)
+    
   }
 
 

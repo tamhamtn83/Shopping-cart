@@ -5,6 +5,7 @@ import DisplayCartProducts from "./DisplayCartProducts.jsx";
 
 function Cart() {
   const { cartItem, setCartItem } = useOutletContext();
+  const {setCountCartItems }  = useOutletContext();
 
   console.log(cartItem);
  
@@ -14,7 +15,11 @@ function Cart() {
     
   return (
     <>
-      <DisplayCartProducts cartItem={cartItem} />
+      <DisplayCartProducts 
+      setCartItem={setCartItem}
+      cartItem={cartItem}
+      setCountCartItems={setCountCartItems}
+      />
        
     </>
   );

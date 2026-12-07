@@ -1,7 +1,24 @@
 import Billing from "./Billing.jsx";
 
-function DisplayCartProducts({ cartItem }) {
-  
+function DisplayCartProducts({ cartItem,setCartItem, setCountCartItems }) {
+
+  function handleAddItem(e){
+    const itemId = Number(e.target.id)
+    setCartItem((prev) => prev.map(prev=> prev.id=== itemId ?{...prev, quantity: prev.quantity +1} : prev)  );
+    
+      
+  }
+  function handleDecreaseItem(e){
+    const itemId = Number(e.target.id)
+    setCartItem((prev) => prev.map(prev=> prev.id=== itemId ? {...prev, quantity: prev.quantity -1}: prev).filter(prev=>prev.quantity >0)  );
+    
+  }
+  function handleDeleteItem(e){
+    const itemId = Number(e.currentTarget.id)
+    setCartItem((prev) => prev.filter(prev=>prev.id !== itemId))
+    console.log("da xoa")
+    setCountCartItems(prev=>prev-1)
+  }
 
   return (
     <>
@@ -38,16 +55,25 @@ function DisplayCartProducts({ cartItem }) {
 
                   <div className="flex flex-row justify-between items-center ">
                     <div className="flex items-center gap-3 px-2 py-1">
-                      <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
+                      <button 
+                      onClick={handleDecreaseItem}
+                      id={item.id} 
+                      className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
                         -
                       </button>
                       <p>{item.quantity}</p>
-                      <button className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
+                      <button 
+                      onClick={handleAddItem}
+                      id={item.id} 
+                      className="cursor-pointer rounded-full bg-slate-100 p-1 transition-colors duration-300 hover:scale-105 hover:bg-slate-300">
                         +
                       </button>
                     </div>
-                    <button>
-                      <i className="fa-solid fa-trash-can"></i>
+                    <button 
+                    className="cursor-pointer"
+                    id={item.id}
+                    onClick={handleDeleteItem}>
+                      <i  className="fa-solid fa-trash-can"></i>
                     </button>
                   </div>
                 </div>
