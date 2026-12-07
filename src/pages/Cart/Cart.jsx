@@ -3,9 +3,12 @@ import { useOutletContext } from "react-router";
 
 function Cart() {
   const { cartItem, setCartItem } = useOutletContext();
+ 
   console.log(cartItem);
   const [itemCount, setItemCount] = useState(1);
 
+
+    
   return (
     <>
       <div className="pt-20 text-center">

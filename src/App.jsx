@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import GetStoreData from "./component/Api.jsx";
 import Home from "./pages/Home/Home.jsx";
 
@@ -11,6 +11,7 @@ function App() {
   const [storeData, setStoreData] = useState();
   const [loading, setLoading] = useState(true);
   const [cartItem, setCartItem] =useState([]);
+  const [countCartItems, setCountCartItems] = useState(0)
 
   console.log(cartItem)
 console.log(storeData)
@@ -36,12 +37,12 @@ console.log(storeData)
             <Navbar />
           </div>
           <div className="cart flex flex-1 justify-end">
-            <CartUI/>
+            <CartUI countCartItems={countCartItems} />
           </div>
         </div>
         {(!loading)&&(
           <div className="content">
-          <Outlet context={{storeData,cartItem,setCartItem}} />
+          <Outlet context={{storeData,cartItem,setCartItem, setCountCartItems}} />
         </div>
         )}
         {(loading)&&(

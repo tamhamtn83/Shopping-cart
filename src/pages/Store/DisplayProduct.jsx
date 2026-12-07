@@ -3,9 +3,11 @@ function DisplayProduct({
   setSearchParams,
   storeData,
   setCartItem,
+  setCountCartItems
 }) {
   const currentCategory = searchParams.get("category") || null;
   const searchQuery = searchParams.get("q") || "";
+   
 
   function handleSearchChange(e) {
     const searchValue = e.target.value;
@@ -24,6 +26,7 @@ function DisplayProduct({
     const item = storeData.find((item) => item.id === itemId);
     console.log(item);
     setCartItem((prev) => [...prev, item]);
+    setCountCartItems(prev=>prev+1)
   }
 
 

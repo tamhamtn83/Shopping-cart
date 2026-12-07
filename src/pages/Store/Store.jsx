@@ -7,6 +7,7 @@ function Store() {
   const [searchParams, setSearchParams] = useSearchParams();
   const {storeData} = useOutletContext();
   const {cartItem, setCartItem} = useOutletContext();
+   const {setCountCartItems} = useOutletContext();
   return (
     <>
       <div className="pt-20">
@@ -33,6 +34,7 @@ function Store() {
           setSearchParams={setSearchParams}
           storeData={storeData}
           setCartItem={setCartItem}
+          setCountCartItems={setCountCartItems}
           />
         </section>
       </div>
